@@ -1,0 +1,44 @@
+"use client";
+import ShikiHighlighter from "react-shiki";
+import { cn } from "@/lib/utils";
+
+/**
+ * SyntaxHighlighter component, using react-shiki
+ * Use it by passing to `defaultComponents` in `markdown-text.tsx`
+ *
+ * @example
+ * const defaultComponents = memoizeMarkdownComponents({
+ *   SyntaxHighlighter,
+ *   h1: //...
+ *   //...other elements...
+ * });
+ */
+export const SyntaxHighlighter = ({
+  code,
+  language,
+  theme = "github-dark",
+  className,
+  addDefaultStyles = false, // assistant-ui requires custom base styles
+  showLanguage = false, // assistant-ui/react-markdown handles language labels
+  node: _node,
+  components: _components,
+  ...props
+}) => {
+  const BASE_STYLES =
+    "[&_pre]:overflow-x-auto [&_pre]:rounded-b-lg [&_pre]:bg-black [&_pre]:p-4 [&_pre]:text-white";
+
+  return (
+    <ShikiHighlighter
+      {...props}
+      language={language}
+      theme={theme}
+      addDefaultStyles={addDefaultStyles}
+      showLanguage={showLanguage}
+      className={cn(BASE_STYLES, className)}
+    >
+      {code}
+    </ShikiHighlighter>
+  );
+};
+
+SyntaxHighlighter.displayName = "SyntaxHighlighter";
