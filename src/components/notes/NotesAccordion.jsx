@@ -10,6 +10,7 @@ import { motion } from "motion/react";
 import { Skeleton } from "../ui/skeleton";
 
 const NotesAccordion = ({ note, index, value }) => {
+
   const { removeNote } = useUndo();
 
   return (

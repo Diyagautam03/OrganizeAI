@@ -50,12 +50,8 @@ const NotesDialogBox = ({ isEdited, note, id, children }) => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    console.log(data);
 
-    if (!data.noteState || !data.noteState) {
-      alert("Please fill all the fields!");
-      return;
-    }
+
     const collectionRef = collection(firestore, "users", user.uid, "notes");
     const docRef = isEdited ? doc(collectionRef, id) : doc(collectionRef);
     await setDoc(

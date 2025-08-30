@@ -7,11 +7,15 @@ import AuthContext from "./AuthContext";
 const TaskContext = createContext();
 
 export const TaskContextProvider = ({ children }) => {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(undefined);
   const { user } = useContext(AuthContext);
-  const TasksCollection = collection(firestore, "users", user.uid, "tasks");
+
+  const taskLoading = tasks === undefined;
 
   useEffect(() => {
+    if (!user) return;
+
+    const TasksCollection = collection(firestore, "users", user.uid, "tasks");
     const unsubscribe = onSnapshot(TasksCollection, (snapshot) => {
       setTasks(
         snapshot.docs.map((doc) => ({
@@ -23,13 +27,15 @@ export const TaskContextProvider = ({ children }) => {
     return () => {
       unsubscribe();
     };
-  }, []);
+
+  }, [user]);
 
   return (
     <TaskContext.Provider
       value={{
         tasks,
         setTasks,
+        taskLoading
       }}
     >
       {children}

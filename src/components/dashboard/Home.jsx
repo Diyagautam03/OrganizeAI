@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { MdOutlineAssistant } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 import AuthContext from "../../context/AuthContext";
@@ -8,14 +8,20 @@ import NotesDialogBox from "../notes/NotesDialogBox";
 import MyTask from "../tasks";
 import AddTaskDialogBox from "../tasks/AddTaskDialogBox";
 
+
 import { motion } from "motion/react";
+
 
 const initial = { opacity: 0, y: 10 };
 const animate = { opacity: 1, y: 0 };
 
 const Home = () => {
   const { user } = useContext(AuthContext);
+
+
   const navigate = useNavigate();
+
+
   return (
     <>
       <div className="flex flex-col justify-center gap-3 w-full min-h-screen">
@@ -74,10 +80,11 @@ const Home = () => {
           </div>
         </div>
 
-        <div className="border-l-1 border-t-1 rounded-tl-xl grid xl:grid-cols-2 gap-3 bg-secondary/70 p-4 items-start overflow-auto">
+        <div className="border-l-1 border-t-1 rounded-tl-xl grid xl:grid-cols-2 gap-3 bg-secondary/70 p-4 items-start overflow-auto flex-1">
           <MyTask />
           <MyNotes showFilters={false} />
         </div>
+
       </div>
     </>
   );
@@ -96,9 +103,8 @@ export function ShineBorderButton({
       style={{
         "--border-width": `${borderWidth}px`,
         "--duration": `${duration}s`,
-        backgroundImage: `radial-gradient(${
-          Array.isArray(shineColor) ? shineColor.join(",") : shineColor
-        })`,
+        backgroundImage: `radial-gradient(${Array.isArray(shineColor) ? shineColor.join(",") : shineColor
+          })`,
         backgroundSize: "200% 200%",
         mask: `linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)`,
         WebkitMask: `linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)`,

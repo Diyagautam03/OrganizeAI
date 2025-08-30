@@ -19,8 +19,9 @@ export const useUndo = () => {
   const { user } = useContext(AuthContext);
 
   const removeNote = async (note, id) => {
-    const remNotes = outputData.filter((item) => item !== note);
 
+    const remNotes = outputData.filter((item) => item !== note);
+    console.log("remainingnotes", remNotes)
     setOutputData(remNotes);
     setRemovedItems([...RemovedItems, note]);
     setShowAlert(true);
@@ -45,11 +46,14 @@ export const useUndo = () => {
     }, 10000);
   };
 
+  // console.log("removeitems", RemovedItems)
+  console.log("outputdata", outputData)
+
   const handleUndo = async () => {
     if (RemovedItems.length > 0) {
       setOutputData([...outputData, ...RemovedItems]);
       setShowAlert(false);
-
+      setRemovedItems([])
       for (const items of RemovedItems) {
         const collectionRef = collection(firestore, "users", user.uid, "notes");
         const docRef = doc(collectionRef, items.id);
@@ -66,6 +70,7 @@ export const useUndo = () => {
       }
     }
   };
+
 
   return {
     handleUndo,

@@ -8,9 +8,11 @@ import {
   showTasksFunction,
 } from "../config/functions";
 
-const ai = new GoogleGenAI({
-  apiKey: "AIzaSyBbKQzYYrbWW9zONZcASZ5PLs3xaW8fU5c",
-});
+// const apiKey = localStorage.getItem("geminiApiKey")
+
+// const ai = apiKey !== null && new GoogleGenAI({
+//   apiKey
+// });
 
 function searlizeObj(result) {
   if (!Array.isArray(result)) {
@@ -36,7 +38,15 @@ function searlizeObj(result) {
  */
 export const MyModelAdapter = {
   async *run({ messages, runConfig }) {
+
+
     const userId = runConfig.custom?.userId;
+    const apiKey = localStorage.getItem("geminiApiKey");
+    if (!apiKey) {
+      throw new Error("⚠️ Gemini API Key missing. Please add it in settings.");
+    }
+
+    const ai = new GoogleGenAI({ apiKey });
 
     console.log(messages);
     // messages.map(message => message.)
@@ -47,17 +57,17 @@ export const MyModelAdapter = {
         parts: [
           message.content[0].type === "tool-call"
             ? {
-                functionResponse: {
-                  id: message.content[0].toolCallId,
-                  name: message.content[0].toolName,
-                  response: {
-                    result: searlizeObj(message.content[0].result),
-                  },
+              functionResponse: {
+                id: message.content[0].toolCallId,
+                name: message.content[0].toolName,
+                response: {
+                  result: searlizeObj(message.content[0].result),
                 },
-              }
-            : {
-                text: message.content[0].text,
               },
+            }
+            : {
+              text: message.content[0].text,
+            },
         ],
       })),
       config: {
@@ -252,5 +262,6 @@ export const MyModelAdapter = {
     }
 
     console.log("ended", streamResult);
+
   },
 };

@@ -8,9 +8,7 @@ import NotesAccordion, { NotesSkeleton } from "./NotesAccordion";
 const NotesRenderer = ({ showFilters = false }) => {
   const [value, setValue] = useState("");
   const [sort, setsort] = useState(false);
-  const { outputData } = useContext(GlobalContext);
-
-  console.log("outputData", outputData);
+  const { outputData, notesLoading } = useContext(GlobalContext);
 
   const handleSort = () => {
     setsort((prev) => !prev);
@@ -19,6 +17,16 @@ const NotesRenderer = ({ showFilters = false }) => {
   const handleChange = (e) => {
     setValue(e.target.value);
   };
+
+  if (notesLoading) {
+    return <div className="flex gap-5 flex-col flex-1 max-w-full">
+      {
+        Array.from({ length: 10 }).map((_, index) => (
+          <NotesSkeleton key={index} />
+        ))
+      }
+    </div>
+  }
 
   return (
     <div className="flex gap-5 flex-col flex-1 max-w-full">
@@ -50,27 +58,29 @@ const NotesRenderer = ({ showFilters = false }) => {
         <AnimatePresence>
           {outputData?.length > 0
             ? outputData
-                .filter((note) =>
-                  note.noteState.some((ele) => ele.value.includes(value))
-                )
-                .sort((a, b) =>
-                  sort
-                    ? new Date(b.date.toDate()) - new Date(a.date.toDate())
-                    : new Date(a.date.toDate()) - new Date(b.date.toDate())
-                )
-                .map((note, index) => {
-                  return (
-                    <NotesAccordion
-                      key={note.id}
-                      note={note}
-                      value={value}
-                      index={index}
-                    />
-                  );
-                })
-            : Array.from({ length: 10 }).map((_, index) => (
-                <NotesSkeleton key={index} />
-              ))}
+              .filter((note) =>
+                note.noteState.some((ele) => ele.value.includes(value))
+              )
+              .sort((a, b) =>
+                sort
+                  ? new Date(b.date.toDate()) - new Date(a.date.toDate())
+                  : new Date(a.date.toDate()) - new Date(b.date.toDate())
+              )
+              .map((note, index) => {
+                return (
+                  <NotesAccordion
+                    key={note.id}
+                    note={note}
+                    value={value}
+                    index={index}
+                  />
+                );
+              })
+            : (
+              <div>
+                No Notes
+              </div>
+            )}
         </AnimatePresence>
       </div>
     </div>
