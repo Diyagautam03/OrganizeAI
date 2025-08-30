@@ -4,7 +4,7 @@ import { GlobalContextProvider } from "./context/GlobalContext";
 import { TaskContextProvider } from "./context/TaskContext";
 
 import "./App.css";
-import AiAssistant from "./components/Assistant/AiAssistant";
+import AiAssistant from "./components/assistant/AiAssistant";
 
 import { Routes, Route, } from "react-router-dom";
 import MyNotes from "./components/notes";
